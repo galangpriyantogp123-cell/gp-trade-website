@@ -3,114 +3,54 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GP TRADE - Firebase</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<title>GP TRADE - Key Akses Aplikasi</title>
 <style>
-body{background:#070B14;color:white;font-family:Inter,system-ui}
-.card{background:#0F172A;border:1px solid #1E293B;border-radius:20px}
-.btn-google{background:white;color:black}
+body{font-family:Arial,sans-serif;margin:0;background:#020617;color:white;text-align:center}
+.header{background:linear-gradient(180deg,#0a2aff,#020617);padding:30px 20px;border-bottom:4px solid #FFD700}
+.header img{width:220px;border-radius:50%;border:3px solid #FFD700;box-shadow:0 0 25px #FFD700}
+.header h1{color:#FFD700;margin:10px 0 0;font-size:34px;letter-spacing:2px}
+.header p{color:#fff}
+.card{background:#fff;color:#0f172a;margin:20px;padding:20px;border-radius:15px;text-align:left;border-top:5px solid #0a2aff}
+.card h2{color:#0a2aff;margin-top:0}
+.btn{display:block;background:linear-gradient(90deg,#FFD700,#0a2aff);color:white;padding:15px;border-radius:10px;text-decoration:none;font-weight:bold;text-align:center;margin-top:15px;font-size:16px}
+.btn-gold{background:#FFD700;color:#000}
+.price{font-size:22px;color:#0a2aff;font-weight:bold}
+.gold{color:#B8860B;font-weight:bold}
+small{color:#64748b}
+.footer{padding:20px;color:#94a3b8;font-size:12px}
 </style>
 </head>
-<body class="p-4 max-w-md mx-auto">
-<div class="flex justify-between items-center py-4">
-<div class="font-black text-2xl">GP <span class="text-emerald-400">TRADE</span></div>
-<div id="status" class="text-[11px] px-2 py-1 bg-red-500/20 text-red-300 rounded-full">● Belum Login</div>
+<body>
+<div class="header">
+<img src="logo.jpg" alt="GP TRADE">
+<h1>GP TRADE</h1>
+<p>Key Akses Aplikasi Untuk Belajar Trading</p>
+<a class="btn btn-gold" href="https://www.tiktok.com/@gptrade0" target="_blank">Follow TikTok @gptrade0</a>
 </div>
-<div id="loginPage" class="card p-6 text-center mt-6">
-<h1 class="text-2xl font-black">Selamat Datang di<br>GP TRADE</h1>
-<p class="text-slate-400 text-sm mt-2">Trading simulasi, saldo awal Rp 10.000.<br>Ranking tersimpan di Firebase.</p>
-<button onclick="loginGoogle()" class="btn-google w-full py-3 rounded-xl font-bold mt-6">G Login dengan Google</button>
-<button onclick="loginGuest()" class="w-full py-3 rounded-xl font-bold mt-3 bg-slate-800">Masuk Sebagai Guest</button>
-<p id="loginError" class="text-red-400 text-xs mt-3"></p>
+
+<div class="card">
+<h2>Apa itu GP TRADE?</h2>
+<p>GP TRADE adalah layanan akses aplikasi berbasis langganan (Key) untuk membantu pengguna belajar dan memantau pergerakan market trading secara lebih terstruktur.</p>
+<p><b>Cara Klaim Free Trial 3 Hari:</b><br>1. Follow @gptrade0<br>2. Like 3 VT Terakhir<br>3. Chat via TikTok untuk klaim Key</p>
 </div>
-<div id="mainPage" class="hidden">
-<div class="card p-5 mt-2">
-<p class="text-slate-400 text-xs">Saldo Kamu</p>
-<h2 id="saldoText" class="text-3xl font-black text-emerald-400">Rp 0</h2>
-<p id="userName" class="text-sm mt-1">-</p>
-<button onclick="logout()" class="text-xs text-red-400 mt-3 underline">Logout</button>
+
+<div class="card">
+<h2>Harga Key</h2>
+<p>Free Trial 3 Hari - <span class="price">GRATIS</span></p>
+<p>1 Minggu - <span class="price">Rp 10.000</span></p>
+<p>1 Bulan - <span class="price">Rp 35.000</span></p>
+<p>1 Tahun - <span class="price">Rp 250.000</span></p>
+<a class="btn" href="https://www.tiktok.com/@gptrade0" target="_blank">Order Key via TikTok</a>
 </div>
-<div class="grid grid-cols-2 gap-3 mt-4">
-<div class="card p-4 text-center"><p class="text-xs text-slate-400">BTC/USDT</p><p id="btcPrice" class="font-bold">Rp 1.500.000.000</p><button onclick="trade('BTC', 1000)" class="bg-emerald-500 w-full py-2 rounded-lg mt-2 font-bold text-sm">BELI Rp 1.000</button></div>
-<div class="card p-4 text-center"><p class="text-xs text-slate-400">ETH/USDT</p><p id="ethPrice" class="font-bold">Rp 55.000.000</p><button onclick="trade('ETH', 1000)" class="bg-emerald-500 w-full py-2 rounded-lg mt-2 font-bold text-sm">BELI Rp 1.000</button></div>
+
+<div class="card">
+<h2>Kontak</h2>
+<p><b>Email:</b> galangpriyanto36@gmail.com<br>
+<b>TikTok:</b> @gptrade0<br>
+<b>Pengelola:</b> Galang Priyanto - Palangkaraya, Kalimantan Tengah</p>
+<small>Disclaimer: Layanan GP TRADE bukan merupakan ajakan untuk melakukan trading, bukan rekomendasi jual/beli, dan bukan nasihat keuangan. Segala keputusan trading adalah tanggung jawab penuh pengguna.</small>
 </div>
-<div class="card p-5 mt-4"><h3 class="font-bold">🏆 Ranking Global</h3><div id="ranking" class="text-sm mt-3 space-y-2">Memuat...</div></div>
-</div>
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyAp5j16e9gZmwz_ZB-FlKrzcUV2qt5YZrg",
-  authDomain: "gp-trade-22b67.firebaseapp.com",
-  databaseURL: "https://gp-trade-22b67-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "gp-trade-22b67",
-  storageBucket: "gp-trade-22b67.firebasestorage.app",
-  messagingSenderId: "469044254474",
-  appId: "1:469044254474:web:e4ee0ad7bc1b4ec1d90cf3",
-  measurementId: "G-YKQD5B6FWV"
-};
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.database();
-let currentUser = null;
-let myData = null;
-function loginGoogle(){
-  document.getElementById('loginError').innerText = "";
-  const provider = new firebase.auth.GoogleAuthProvider();
-  auth.signInWithPopup(provider).catch(e=>{
-    document.getElementById('loginError').innerText = "Error: " + e.message;
-    alert("Gagal Login: " + e.message);
-  });
-}
-function loginGuest(){ auth.signInAnonymously().catch(e=>alert(e.message)); }
-function logout(){ auth.signOut(); }
-auth.onAuthStateChanged(user=>{
-  if(user){
-    currentUser = user;
-    document.getElementById('loginPage').classList.add('hidden');
-    document.getElementById('mainPage').classList.remove('hidden');
-    document.getElementById('status').innerText = "● Firebase Tersambung - " + (user.displayName || "Guest");
-    document.getElementById('status').className = "text-[11px] px-2 py-1 bg-emerald-500/20 text-emerald-300 rounded-full";
-    document.getElementById('userName').innerText = user.displayName || user.email || "Guest - " + user.uid.slice(0,6);
-    const ref = db.ref('gp-trade-users/' + user.uid);
-    ref.once('value').then(snap=>{
-      if(!snap.exists()){
-        ref.set({ name: user.displayName || "Guest", email: user.email || "", saldo: 10000, created: Date.now() });
-      }
-    });
-    ref.on('value', snap=>{
-      myData = snap.val();
-      if(myData) document.getElementById('saldoText').innerText = "Rp " + myData.saldo.toLocaleString('id-ID');
-    });
-    loadRanking();
-  } else {
-    currentUser = null;
-    document.getElementById('loginPage').classList.remove('hidden');
-    document.getElementById('mainPage').classList.add('hidden');
-    document.getElementById('status').innerText = "● Belum Login";
-  }
-});
-function trade(coin, amount){
-  if(!myData) return;
-  if(myData.saldo < amount) return alert("Saldo kurang!");
-  const win = Math.random() > 0.5;
-  const newSaldo = myData.saldo + (win ? amount : -amount);
-  db.ref('gp-trade-users/' + currentUser.uid).update({ saldo: newSaldo });
-  alert(win ? "MENANG! +Rp " + amount : "KALAH! -Rp " + amount);
-}
-function loadRanking(){
-  db.ref('gp-trade-users').orderByChild('saldo').limitToLast(10).on('value', snap=>{
-    let list = [];
-    snap.forEach(c=> list.push(c.val()));
-    list = list.reverse();
-    document.getElementById('ranking').innerHTML = list.map((u,i)=>`<div class="flex justify-between"><span>${i+1}. ${u.name}</span><b>Rp ${u.saldo.toLocaleString('id-ID')}</b></div>`).join('') || "Belum ada user";
-  });
-}
-setInterval(()=>{
-  document.getElementById('btcPrice').innerText = "Rp " + (1500000000 + Math.floor(Math.random()*1000000)).toLocaleString('id-ID');
-  document.getElementById('ethPrice').innerText = "Rp " + (55000000 + Math.floor(Math.random()*500000)).toLocaleString('id-ID');
-}, 2000);
-</script>
+
+<div class="footer">© 2026 GP TRADE - All Rights Reserved</div>
 </body>
 </html>
