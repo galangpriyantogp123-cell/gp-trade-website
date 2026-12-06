@@ -3,124 +3,136 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GP TRADE - BULL RUN</title>
+<title>GP TRADE - BULL RUN | Signal Trading Premium</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#050508;color:#fff}
-header{background:#000;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99;border-bottom:2px solid gold}
-header b{color:gold;font-size:22px}header b span{color:#fff}
-nav{display:flex;gap:10px;overflow-x:auto;padding:10px;background:#111;position:sticky;top:52px;z-index:98}
-nav a{color:#fff;text-decoration:none;white-space:nowrap;background:#222;padding:8px 14px;border-radius:20px;font-size:13px;border:1px solid #333}
-.hero{text-align:center;padding:30px 16px;background:radial-gradient(circle at top,#1a2a6c,#000)}
-.hero h1{font-size:44px;color:gold}
-.pp{width:130px;height:130px;border-radius:50%;border:4px solid gold;object-fit:cover;margin-bottom:12px;background:#222}
-.badge{display:inline-block;background:gold;color:#000;padding:8px 16px;border-radius:20px;font-weight:bold;margin-top:14px}
-.section{padding:22px 16px;max-width:900px;margin:auto}
-.section h2{color:gold;margin-bottom:14px;text-align:center}
+.top{background:#000;padding:14px;text-align:center;border-bottom:2px solid gold;font-size:20px}
+.top b{color:gold}.top span{color:#fff}
+.hero{text-align:center;padding:20px 16px}
+.pp{width:110px;height:110px;border-radius:50%;border:3px solid gold;object-fit:cover;background:#222}
+.hero h1{font-size:38px;color:gold;margin-top:8px}
+.hero p{color:#ccc;font-size:14px;line-height:1.5}
+.badge{display:inline-block;background:gold;color:#000;padding:7px 14px;border-radius:20px;font-weight:bold;margin-top:10px;font-size:13px}
+.box{padding:0 16px 20px;max-width:500px;margin:auto}
 .card{background:#111;border:1px solid gold;border-radius:14px;padding:14px;text-align:center}
 .card img{width:100%;border-radius:12px;background:#222}
-.price-btn{display:flex;justify-content:space-between;align-items:center;background:#222;border:1px solid #333;padding:14px;border-radius:12px;margin-top:10px;cursor:pointer;text-align:left;width:100%;color:#fff}
-.price-btn b{color:gold;font-size:16px}
-.price-btn span{font-weight:bold}
-.price-btn:hover{border-color:gold}
-.btn{display:block;background:gold;color:#000;text-decoration:none;padding:13px;border-radius:10px;font-weight:bold;margin-top:10px;border:none;width:100%;cursor:pointer;font-size:15px}
-.btn.wa{background:#25D366}
-.btn.tiktok{background:#000;color:#fff;border:1px solid #fff}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #333;background:#222;color:#fff;margin-bottom:10px;font-size:15px}
-footer{background:#000;padding:26px 16px;text-align:center;border-top:2px solid gold}
-footer a{display:block;margin:8px 0;padding:13px 20px;border-radius:30px;text-decoration:none;font-weight:bold}
-.how{background:#111;border-radius:14px;padding:16px;line-height:1.8;font-size:14px}
-.small{font-size:12px;color:#aaa;text-align:center}
-.galeri img{width:100%;height:220px;object-fit:cover;border-radius:14px;border:1px solid #333;background:#222}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #444;background:#222;color:#fff;margin-bottom:10px;font-size:15px;outline:none}
+input:focus{border-color:gold}
+.price-btn{display:flex;justify-content:space-between;align-items:center;background:#222;border:1px solid #333;padding:14px;border-radius:12px;margin-top:10px;cursor:pointer;width:100%;color:#fff;font-size:15px}
+.price-btn b{color:gold}
+.price-btn:active{border-color:gold;background:#333}
+.btn{display:block;background:#25D366;color:#fff;text-decoration:none;padding:14px;border-radius:30px;font-weight:bold;margin-top:12px;text-align:center}
+.btn.tiktok{background:#000;border:1px solid #fff;color:#fff}
+.small{font-size:12px;color:#aaa;text-align:center;margin-top:8px}
+.galeri{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.galeri img{width:100%;height:160px;object-fit:cover;border-radius:12px;border:1px solid #333;background:#222}
+.footer-pro{margin-top:22px;padding:18px 14px;background:#0a0a0f;border:1px solid #222;border-radius:14px;text-align:center}
+.footer-pro p{font-size:12px;color:#aaa;line-height:1.7;margin-top:8px}
+.popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;align-items:center;justify-content:center;padding:16px}
+.popup.show{display:flex}
+.popup-box{background:#111;border:2px solid gold;border-radius:16px;padding:18px;width:100%;max-width:380px;text-align:center}
+.popup-box h3{color:gold;font-size:20px}
+.popup-box p{color:#ccc;font-size:14px;margin:8px 0}
+.pay-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#222;color:#fff;margin-top:10px;cursor:pointer;font-size:15px;font-weight:bold}
+.pay-btn b{color:gold}
+.close{background:#333;color:#fff;border:none;padding:10px 16px;border-radius:20px;margin-top:14px;cursor:pointer;width:100%}
 </style>
 </head>
 <body>
 
-<header><b>GP <span>TRADE</span> 👑</b><span>🐂 BULL RUN</span></header>
+<div class="top"><b>GP <span>TRADE</span></b> 👑 🐂 BULL RUN</div>
 
-<nav>
-<a href="#beranda">🏠 Beranda</a>
-<a href="#katalog">💰 Katalog</a>
-<a href="#galeri">📸 Galeri</a>
-<a href="#cara">📖 Cara Pesan</a>
-<a href="#kontak">📞 Kontak</a>
-</nav>
-
-<div class="hero" id="beranda">
+<div class="hero">
 <img src="pp.jpg" class="pp">
 <h1>GP TRADE</h1>
-<p><b>MELUNCUR TANPA BATAS</b><br>Signal Trading Premium - Auto Profit</p>
+<p><b>MELUNCUR TANPA BATAS</b><br>Signal Trading Premium</p>
 <div class="badge">🔥 GRATIS 3 HARI - COBA DULU, BARU BAYAR</div>
 </div>
 
-<div class="section" id="katalog">
-<h2>💰 KATALOG GP TRADE</h2>
+<div class="box">
 <div class="card">
 <img src="katalog.jpg">
-<p class="small" style="margin:12px 0">Isi Nama + WA di bawah dulu, baru klik harga di bawah ini</p>
-
-<button class="price-btn" onclick="klaimGratis()"><b>🎁 GRATIS - 3 HARI TRIAL</b><span>Rp 0 ➜</span></button>
-<button class="price-btn" onclick="beli('2 HARI',3000)"><b>2 HARI</b><span>Rp 3.000 ➜</span></button>
-<button class="price-btn" onclick="beli('SEMINGGU',10000)"><b>SEMINGGU - Paling Laris</b><span>Rp 10.000 ➜</span></button>
-<button class="price-btn" onclick="beli('1 BULAN',30000)"><b>1 BULAN</b><span>Rp 30.000 ➜</span></button>
-<button class="price-btn" onclick="beli('2 BULAN',50000)"><b>2 BULAN</b><span>Rp 50.000 ➜</span></button>
-<button class="price-btn" onclick="beli('5 BULAN',100000)"><b>5 BULAN</b><span>Rp 100.000 ➜</span></button>
-<button class="price-btn" onclick="beli('1 TAHUN',200000)"><b>1 TAHUN - Paling Hemat</b><span>Rp 200.000 ➜</span></button>
-
-</div>
-</div>
-
-<div class="section" id="galeri"><h2>📸 GALERI</h2>
-<div class="grid galeri">
-<div><img src="foto-tiktok-1.jpg"><p class="small" style="margin-top:6px">🎵 TikTok @gptrade0</p></div>
-<div><img src="foto-wa-1.jpg"><p class="small" style="margin-top:6px">💬 Bukti WA Member</p></div>
-</div>
-</div>
-
-<div class="section" id="cara"><h2>📖 CARA PESAN</h2><div class="how">
-1. Isi Nama + WA di bawah<br>
-2. Klik harga di katalog atas<br>
-3. Bayar via Duitku (QRIS / VA / DANA / OVO)<br>
-4. Screenshot bukti, kirim ke WA Admin
-</div></div>
-
-<div class="section" id="kontak"><h2>📞 HUBUNGI KAMI</h2>
+<p class="small">Isi sekali aja, abis itu klik harga langsung bayar</p><br>
 <input id="nama" placeholder="Nama Kamu">
 <input id="wa" placeholder="Nomor WA Kamu (08...)">
+
+<button class="price-btn" onclick="pilihBayar('GRATIS - 3 HARI',0)"><b>🎁 GRATIS - 3 HARI</b><span>Rp 0 ➜</span></button>
+<button class="price-btn" onclick="pilihBayar('2 HARI',3000)"><b>2 HARI</b><span>Rp 3.000 ➜</span></button>
+<button class="price-btn" onclick="pilihBayar('SEMINGGU',10000)"><b>SEMINGGU</b><span>Rp 10.000 ➜</span></button>
+<button class="price-btn" onclick="pilihBayar('1 BULAN',30000)"><b>1 BULAN</b><span>Rp 30.000 ➜</span></button>
+<button class="price-btn" onclick="pilihBayar('2 BULAN',50000)"><b>2 BULAN</b><span>Rp 50.000 ➜</span></button>
+<button class="price-btn" onclick="pilihBayar('5 BULAN',100000)"><b>5 BULAN</b><span>Rp 100.000 ➜</span></button>
+<button class="price-btn" onclick="pilihBayar('1 TAHUN',200000)"><b>1 TAHUN</b><span>Rp 200.000 ➜</span></button>
 </div>
 
-<footer>
-<img src="pp.jpg" style="width:70px;height:70px;border-radius:50%;border:2px solid gold;object-fit:cover"><br><br>
-<b style="color:gold;font-size:22px">GP TRADE - BULL RUN</b><br>
-<span style="font-size:12px;color:#aaa">⚠️ HATI-HATI PENIPUAN! GP TRADE TIDAK PERNAH DM DULUAN</span><br><br>
-<a class="btn wa" href="https://wa.me/6285135135855?text=Halo%20Admin%20GP%20TRADE%2C%20mau%20order" target="_blank">💬 Chat WA Admin - 0851-3513-5855</a>
+<div class="galeri">
+<img src="foto-bebas-1.jpg">
+<img src="foto-bebas-2.jpg">
+</div>
+<p class="small">Bukti Member & Aktivitas GP TRADE</p>
+
+<a class="btn" href="https://wa.me/6285135135855?text=Halo%20Admin%20GP%20TRADE" target="_blank">💬 Chat WA Admin - 0851-3513-5855</a>
 <a class="btn tiktok" href="https://www.tiktok.com/@gptrade0?_r=1&_t=ZS-9C0OdffEBwG" target="_blank">🎵 TikTok @gptrade0</a>
-<br><span style="font-size:11px;color:#666">© 2026 GP TRADE</span>
-</footer>
+
+<div class="footer-pro">
+<b style="color:gold;letter-spacing:1px">GP TRADE — BULL RUN</b>
+<p>GP TRADE adalah layanan signal & edukasi trading.<br>Kami tidak pernah meminta password, PIN, OTP, atau akses akun trading Anda dalam bentuk apapun.</p>
+<p>Seluruh transaksi hanya dilakukan melalui halaman pembayaran resmi.<br>Admin resmi hanya melalui tombol WhatsApp di halaman ini.</p>
+<p style="color:#ff6b6b;font-weight:bold">⚠️ WASPADA PENIPUAN — Hati-hati terhadap akun palsu yang mengatasnamakan GP TRADE.<br>GP TRADE tidak pernah menghubungi Anda terlebih dahulu.</p>
+<div style="border-top:1px solid #222;margin:14px 0;padding-top:12px;font-size:11px;color:#666">
+<a href="https://www.tiktok.com/@gptrade0" style="color:#aaa;text-decoration:none;margin:0 8px">TikTok</a> •
+<a href="https://wa.me/6285135135855" style="color:#aaa;text-decoration:none;margin:0 8px">WhatsApp</a> •
+<a href="privasi.html" style="color:#aaa;text-decoration:none;margin:0 8px">Kebijakan Privasi</a> •
+<a href="syarat.html" style="color:#aaa;text-decoration:none;margin:0 8px">Syarat & Ketentuan</a>
+</div>
+<p style="font-size:11px;color:#555">© 2026 GP TRADE. Seluruh Hak Cipta Dilindungi.<br>Dibuat dengan komitmen untuk transparansi, keamanan, dan pelayanan terbaik.</p>
+</div>
+</div>
+
+<div class="popup" id="popupBayar">
+<div class="popup-box">
+<h3 id="popupJudul">GP TRADE</h3>
+<p id="popupNominal">Rp 0</p>
+<p style="font-size:12px;color:#aaa">Pilih metode bayar - nominal sudah sama</p>
+<button class="pay-btn" onclick="bayar('QRIS')">📷 QRIS <b>BAYAR ➜</b></button>
+<button class="pay-btn" onclick="bayar('DANA')">💜 DANA <b>BAYAR ➜</b></button>
+<button class="pay-btn" onclick="bayar('OVO')">💚 OVO <b>BAYAR ➜</b></button>
+<button class="pay-btn" onclick="bayar('VA / ATM')">🏦 VA / ATM - BCA BRI Mandiri <b>BAYAR ➜</b></button>
+<button class="close" onclick="tutupPopup()">Batal</button>
+</div>
+</div>
 
 <script>
 const BACKEND = "https://gp-trade-backend.vercel.app";
 const WA_ADMIN = "6285135135855";
-const TIKTOK_URL = "https://www.tiktok.com/@gptrade0?_r=1&_t=ZS-9C0OdffEBwG";
-function klaimGratis(){
-  window.open(TIKTOK_URL,"_blank");
-  setTimeout(()=>{ window.open("https://wa.me/"+WA_ADMIN+"?text="+encodeURIComponent("Halo Admin, mau klaim TRIAL GRATIS 3 HARI"),"_blank"); },800);
+let paketDipilih = "";
+let hargaDipilih = 0;
+function pilihBayar(paket,harga){
+  let nama = document.getElementById('nama').value.trim();
+  let wa = document.getElementById('wa').value.trim();
+  if(harga === 0){
+    window.open("https://www.tiktok.com/@gptrade0?_r=1&_t=ZS-9C0OdffEBwG","_blank");
+    setTimeout(()=>{ window.open("https://wa.me/"+WA_ADMIN+"?text="+encodeURIComponent("Halo Admin, mau klaim TRIAL GRATIS 3 HARI"),"_blank"); },800);
+    return;
+  }
+  if(!nama || !wa){ alert("Isi Nama + WA dulu di atas!"); document.getElementById('nama').focus(); return; }
+  paketDipilih = paket; hargaDipilih = harga;
+  document.getElementById('popupJudul').innerText = "GP TRADE - " + paket;
+  document.getElementById('popupNominal').innerText = "Total Bayar: Rp " + harga.toLocaleString('id-ID');
+  document.getElementById('popupBayar').classList.add('show');
 }
-async function beli(paket,harga){
-  let nama = document.getElementById('nama').value;
-  let wa = document.getElementById('wa').value;
-  if(!nama) nama = prompt("Masukkan Nama Kamu:");
-  if(!wa) wa = prompt("Masukkan Nomor WA Kamu:");
-  if(!nama || !wa){ alert("Isi nama + WA dulu bang!"); return; }
-  alert("Membuka Duitku untuk "+paket+" - Rp "+harga.toLocaleString('id-ID')+" ...");
+function tutupPopup(){ document.getElementById('popupBayar').classList.remove('show'); }
+async function bayar(metode){
+  let nama = document.getElementById('nama').value.trim();
+  let wa = document.getElementById('wa').value.trim();
+  tutupPopup();
   try{
-    const res = await fetch(BACKEND+"/api/create-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nama,wa,paket,amount:harga,product:"GP TRADE - "+paket})});
+    const res = await fetch(BACKEND+"/api/create-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nama,wa,paket:paketDipilih,amount:hargaDipilih,method:metode,product:"GP TRADE - "+paketDipilih})});
     const data = await res.json();
     if(data.paymentUrl || data.url){ window.location.href = data.paymentUrl || data.url; return; }
   }catch(e){}
-  window.open("https://wa.me/"+WA_ADMIN+"?text="+encodeURIComponent("Halo Admin, mau order "+paket+" Rp "+harga+" Nama: "+nama),"_blank");
+  window.open("https://wa.me/"+WA_ADMIN+"?text="+encodeURIComponent("Halo Admin, mau order "+paketDipilih+" Rp "+hargaDipilih+" via "+metode+" Nama: "+nama),"_blank");
 }
 </script>
 </body>
