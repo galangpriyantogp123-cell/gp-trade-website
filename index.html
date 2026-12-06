@@ -7,24 +7,8 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#050508;color:#fff}
-.gold-glow{
-  background:linear-gradient(180deg,#fff8d6 0%,#ffe97a 25%,#f5c518 50%,#b8860b 75%,#ffe97a 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-  filter:drop-shadow(0 0 12px rgba(255,215,0,.65)) drop-shadow(0 2px 3px rgba(0,0,0,.8));
-  font-weight:900;
-  letter-spacing:2px;
-}
-.gold-glow-small{
-  background:linear-gradient(180deg,#fff8d6,#f5c518 55%,#b8860b);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-  filter:drop-shadow(0 0 8px rgba(255,215,0,.5));
-  font-weight:800;
-  letter-spacing:1.5px;
-}
+.gold-glow{background:linear-gradient(180deg,#fff8d6 0%,#ffe97a 25%,#f5c518 50%,#b8860b 75%,#ffe97a 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 12px rgba(255,215,0,.65)) drop-shadow(0 2px 3px rgba(0,0,0,.8));font-weight:900;letter-spacing:2px}
+.gold-glow-small{background:linear-gradient(180deg,#fff8d6,#f5c518 55%,#b8860b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 8px rgba(255,215,0,.5));font-weight:800;letter-spacing:1.5px}
 .top{background:#000;padding:16px;text-align:center;border-bottom:1px solid #3a2f00;font-size:22px}
 .hero{text-align:center;padding:22px 16px}
 .pp{width:110px;height:110px;border-radius:50%;border:3px solid #f5c518;box-shadow:0 0 25px rgba(255,215,0,.45);object-fit:cover;background:#222}
@@ -36,7 +20,6 @@ body{background:#050508;color:#fff}
 .card img{width:100%;border-radius:12px;background:#222}
 .price-btn{display:flex;justify-content:space-between;align-items:center;background:#222;border:1px solid #333;padding:14px;border-radius:12px;margin-top:10px;cursor:pointer;width:100%;color:#fff;font-size:15px}
 .price-btn b{color:#f5c518}
-.price-btn:active{border-color:#f5c518;background:#333}
 .btn{display:block;background:#25D366;color:#fff;text-decoration:none;padding:14px;border-radius:30px;font-weight:bold;margin-top:12px;text-align:center}
 .btn.tiktok{background:#000;border:1px solid #fff}
 .small{font-size:12px;color:#aaa;text-align:center;margin-top:8px}
@@ -52,19 +35,23 @@ body{background:#050508;color:#fff}
 .pay-btn{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#222;color:#fff;margin-top:10px;cursor:pointer;font-size:15px;font-weight:bold}
 .pay-btn b{color:#f5c518}
 .close{background:#333;color:#fff;border:none;padding:10px 16px;border-radius:20px;margin-top:14px;cursor:pointer;width:100%}
+.nomor-box{background:#000;border:1px dashed #f5c518;padding:14px;border-radius:12px;margin:12px 0}
+.nomor-box b{font-size:22px;letter-spacing:1px;color:#ffe97a}
+.copy-btn{background:#f5c518;color:#000;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:8px;width:100%}
+.wa-btn{background:#25D366;color:#fff;border:none;padding:12px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:8px;width:100%}
 </style>
 </head>
 <body>
 <div class="top"><span class="gold-glow">GP TRADE</span></div>
 <div class="hero">
-<img src="pp.jpg" class="pp">
+<img src="logo-gp-trade.png" class="pp">
 <h1><span class="gold-glow">GP TRADE</span></h1>
 <p><b class="gold-glow-small">AKTIVASI GP TRADE</b><br>Signal Trading Premium</p>
 <div class="badge">GRATIS 3 HARI - COBA DULU, BARU BAYAR</div>
 </div>
 <div class="box">
 <div class="card">
-<img src="katalog.jpg">
+<img src="katalog-gp-trade.png">
 <p class="small">Langsung klik harga, langsung bayar</p><br>
 <button class="price-btn" onclick="pilihBayar('GRATIS - 3 HARI',0)"><b>GRATIS - 3 HARI</b><span>Rp 0 ➜</span></button>
 <button class="price-btn" onclick="pilihBayar('2 HARI',3000)"><b>2 HARI</b><span>Rp 3.000 ➜</span></button>
@@ -74,7 +61,7 @@ body{background:#050508;color:#fff}
 <button class="price-btn" onclick="pilihBayar('5 BULAN',100000)"><b>5 BULAN</b><span>Rp 100.000 ➜</span></button>
 <button class="price-btn" onclick="pilihBayar('1 TAHUN',200000)"><b>1 TAHUN</b><span>Rp 200.000 ➜</span></button>
 </div>
-<div class="galeri"><img src="foto-bebas-1.jpg"><img src="foto-bebas-2.jpg"></div>
+<div class="galeri"><img src="Screenshot_2026-12-07-00-07-14-216_com.ss.android.ugc.trill.jpg"><img src="Screenshot_2026-12-07-00-12-55-156_com.whatsapp.w4b.jpg"></div>
 <p class="small">Aktivasi GP TRADE</p>
 <a class="btn" href="https://wa.me/6285135135855?text=Halo%20Admin%20GP%20TRADE" target="_blank">Chat WA Admin - 0851-3513-5855</a>
 <a class="btn tiktok" href="https://www.tiktok.com/@gptrade0?_r=1&_t=ZS-9C0OdffEBwG" target="_blank">TikTok @gptrade0</a>
@@ -92,20 +79,35 @@ body{background:#050508;color:#fff}
 <p style="font-size:11px;color:#555">© 2026 GP TRADE. Seluruh Hak Cipta Dilindungi.</p>
 </div>
 </div>
+
+<!-- POPUP 1 : PILIH METODE -->
 <div class="popup" id="popupBayar"><div class="popup-box">
 <h3><span class="gold-glow" id="popupJudul">GP TRADE</span></h3>
 <p id="popupNominal">Rp 0</p>
-<p style="font-size:12px;color:#aaa">Pilih metode bayar - nominal sudah sama</p>
-<button class="pay-btn" onclick="bayar('QRIS')">QRIS <b>BAYAR ➜</b></button>
-<button class="pay-btn" onclick="bayar('DANA')">DANA <b>BAYAR ➜</b></button>
-<button class="pay-btn" onclick="bayar('OVO')">OVO <b>BAYAR ➜</b></button>
-<button class="pay-btn" onclick="bayar('VA / ATM')">VA / ATM - BCA BRI Mandiri <b>BAYAR ➜</b></button>
+<p style="font-size:12px;color:#aaa">Pilih metode bayar - langsung transfer</p>
+<button class="pay-btn" onclick="pilihManual('GOPAY','085640519007')">GOPAY <b>BAYAR ➜</b></button>
+<button class="pay-btn" onclick="pilihManual('DANA','085640519007')">DANA <b>BAYAR ➜</b></button>
+<button class="pay-btn" onclick="bayarOtomatis('QRIS')">QRIS <b>BAYAR ➜</b></button>
+<button class="pay-btn" onclick="bayarOtomatis('OVO')">OVO <b>BAYAR ➜</b></button>
+<button class="pay-btn" onclick="bayarOtomatis('VA / ATM')">VA / ATM - BCA BRI Mandiri <b>BAYAR ➜</b></button>
 <button class="close" onclick="tutupPopup()">Batal</button>
 </div></div>
+
+<!-- POPUP 2 : TRANSFER GOPAY / DANA -->
+<div class="popup" id="popupManual"><div class="popup-box">
+<h3><span class="gold-glow" id="manualJudul">BAYAR VIA GOPAY</span></h3>
+<p id="manualNominal">Total: Rp 0</p>
+<p style="font-size:13px">Transfer ke nomor ini, sesuai nominal:</p>
+<div class="nomor-box"><b id="manualNomor">085640519007</b><br><span style="font-size:12px;color:#aaa" id="manualNama">a.n GP TRADE</span></div>
+<button class="copy-btn" onclick="salinNomor()">📋 SALIN NOMOR</button>
+<button class="wa-btn" onclick="konfirmasiWA()">✅ SUDAH TRANSFER - KONFIRMASI WA</button>
+<button class="close" onclick="tutupManual()">Kembali</button>
+</div></div>
+
 <script>
 const BACKEND = "https://gp-trade-backend.vercel.app";
 const WA_ADMIN = "6285135135855";
-let paketDipilih = ""; let hargaDipilih = 0;
+let paketDipilih = ""; let hargaDipilih = 0; let metodeDipilih = ""; let nomorDipilih = "";
 function pilihBayar(paket,harga){
   if(harga === 0){
     window.open("https://www.tiktok.com/@gptrade0?_r=1&_t=ZS-9C0OdffEBwG","_blank");
@@ -118,7 +120,27 @@ function pilihBayar(paket,harga){
   document.getElementById('popupBayar').classList.add('show');
 }
 function tutupPopup(){ document.getElementById('popupBayar').classList.remove('show'); }
-async function bayar(metode){
+function tutupManual(){ document.getElementById('popupManual').classList.remove('show'); }
+function pilihManual(metode,nomor){
+  metodeDipilih = metode; nomorDipilih = nomor;
+  tutupPopup();
+  document.getElementById('manualJudul').innerText = "BAYAR VIA " + metode;
+  document.getElementById('manualNominal').innerText = "Total: Rp " + hargaDipilih.toLocaleString('id-ID') + " - " + paketDipilih;
+  document.getElementById('manualNomor').innerText = nomor;
+  document.getElementById('popupManual').classList.add('show');
+}
+function salinNomor(){
+  navigator.clipboard.writeText(nomorDipilih).then(()=>{
+    alert("Nomor " + nomorDipilih + " tersalin!");
+  }).catch(()=>{
+    let t = document.createElement('input'); t.value = nomorDipilih; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
+  });
+}
+function konfirmasiWA(){
+  let pesan = "Halo Admin GP TRADE, saya sudah transfer\nPaket: " + paketDipilih + "\nNominal: Rp " + hargaDipilih.toLocaleString('id-ID') + "\nVia: " + metodeDipilih + " ke " + nomorDipilih + "\nMohon aktivasi, ini bukti transfernya:";
+  window.open("https://wa.me/"+WA_ADMIN+"?text="+encodeURIComponent(pesan),"_blank");
+}
+async function bayarOtomatis(metode){
   tutupPopup();
   try{
     const res = await fetch(BACKEND+"/api/create-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nama:"Member GP TRADE",wa:"-",paket:paketDipilih,amount:hargaDipilih,method:metode,product:"GP TRADE - "+paketDipilih})});
