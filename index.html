@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GP TRADE Assalamualaikum Wr.Wb.- Aktivasi GP TRADE</title>
+<title>GP TRADE - Aktivasi GP TRADE</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#050508;color:#fff}
@@ -76,7 +76,7 @@ body{background:#050508;color:#fff}
 <a href="privasi.html" style="color:#aaa;text-decoration:none;margin:0 8px">Kebijakan Privasi</a> •
 <a href="syarat.html" style="color:#aaa;text-decoration:none;margin:0 8px">Syarat & Ketentuan</a>
 </div>
-<p style="font-size:11px;color:#555">© 09 September 2000, Pucanggading, Bandar, Batang GP TRADE. Seluruh Hak Cipta Dilindungi, Wassalamualaikum Wr.Wb..</p>
+<p style="font-size:11px;color:#555">© 2026 GP TRADE. Seluruh Hak Cipta Dilindungi.</p>
 </div>
 </div>
 
@@ -99,7 +99,7 @@ body{background:#050508;color:#fff}
 <p id="manualNominal">Total: Rp 0</p>
 <p style="font-size:13px">Transfer ke nomor ini, sesuai nominal:</p>
 <div class="nomor-box"><b id="manualNomor">085640519007</b><br><span style="font-size:12px;color:#aaa" id="manualNama">a.n GALANG PRIYANTO</span></div>
-<button class="copy-btn" onclick="salinNomor()">📋 SALIN NOMOR</button>
+<button class="copy-btn" id="copyBtn" onclick="salinNomor()">📋 SALIN NOMOR</button>
 <button class="wa-btn" onclick="konfirmasiWA()">✅ SUDAH TRANSFER - KONFIRMASI WA</button>
 <button class="close" onclick="tutupManual()">Kembali</button>
 </div></div>
@@ -127,14 +127,21 @@ function pilihManual(metode,nomor){
   document.getElementById('manualJudul').innerText = "BAYAR VIA " + metode;
   document.getElementById('manualNominal').innerText = "Total: Rp " + hargaDipilih.toLocaleString('id-ID') + " - " + paketDipilih;
   document.getElementById('manualNomor').innerText = nomor;
+  document.getElementById('copyBtn').innerText = "📋 SALIN NOMOR";
   document.getElementById('popupManual').classList.add('show');
 }
 function salinNomor(){
-  navigator.clipboard.writeText(nomorDipilih).then(()=>{
-    alert("Nomor " + nomorDipilih + " tersalin!");
-  }).catch(()=>{
-    let t = document.createElement('input'); t.value = nomorDipilih; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
-  });
+  let btn = document.getElementById('copyBtn');
+  function sukses(){
+    btn.innerText = "✅ NOMOR TERSALIN!";
+    btn.style.background = "#25D366"; btn.style.color = "#fff";
+    setTimeout(()=>{ btn.innerText = "📋 SALIN NOMOR"; btn.style.background = "#f5c518"; btn.style.color = "#000"; },2000);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(nomorDipilih).then(sukses).catch(sukses);
+  } else {
+    let t = document.createElement('input'); t.value = nomorDipilih; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); sukses();
+  }
 }
 function konfirmasiWA(){
   let pesan = "Halo Admin GP TRADE, saya sudah transfer\nPaket: " + paketDipilih + "\nNominal: Rp " + hargaDipilih.toLocaleString('id-ID') + "\nVia: " + metodeDipilih + " ke " + nomorDipilih + "\nMohon aktivasi, ini bukti transfernya:";
